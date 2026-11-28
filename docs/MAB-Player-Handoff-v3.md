@@ -72,29 +72,23 @@
   error `No target "mab_player"`). Mengganti `ProductName` di `Runner.rc` **mengubah folder data**
   `%APPDATA%\com.muhammadaslambik\mab_player` → `...\MAB-Player`; data lama sudah disalin manual oleh pengguna.
 
-## 2. Status Git (WAJIB dicek di awal sesi)
+## 2. Status Git (cek ulang di awal sesi)
 
-Riwayat/tag yang **sudah di-push** ke GitHub: `v0.1-phase1`, `v0.2-library`, `v0.3-tags`,
-`v0.4-ui`, `v0.5-playlist` (commit `6f590f1`).
+Per 8 November 2026 (terkonfirmasi lewat `git status`): working tree **bersih**, `main` **sinkron dengan `origin/main`**,
+sehingga seluruh patch v0.6–v0.12 **sudah ter-commit dan ter-push**. Tag `v0.12-hwdec-uji` baru dibuat dan di-push pada
+HEAD saat itu. Tag lama: `v0.1-phase1`, `v0.2-library`, `v0.3-tags`, `v0.4-ui`, `v0.5-playlist`.
+Tag per-versi untuk v0.6–v0.11 **tidak ada** (semuanya masuk ke commit yang dikenai tag v0.12); lihat `git log --oneline` untuk riwayat.
 
-Patch **v0.6 sampai v0.12 sudah terpasang di komputer pengguna tetapi BELUM dikonfirmasi
-di-commit/push**. Mulai sesi dengan:
+Mulai sesi dengan:
 ```powershell
 cd "E:\0\MAB Project\mab-player"
 git status
 git log --oneline -n 8
 git tag
 ```
-Commit yang disarankan (jangan ikutkan skrip `.ps1` pengukur):
-```powershell
-git add lib windows android pubspec.yaml pubspec.lock
-git commit -m "Tema, tata letak desktop/mobile, lirik, logo, nama MAB-Player, Skia bawaan di Windows, hemat animasi"
-git tag v0.12-hwdec-uji
-git push origin main
-git push origin v0.12-hwdec-uji
-```
-Di folder proyek ada salinan `setup.ps1`, `pasang-saklar-impeller.ps1`, `ukur-mab-player.ps1`
-(berstatus "U"/untracked): jangan di-add, atau tambahkan ke `.gitignore`.
+Catatan: di folder proyek ada berkas `.ps1` pengukur dan `MAB-Player-Handoff-v3.md` yang **belum dilacak** Git. Jangan `git add .`;
+tambahkan berkas satu per satu (`git add lib windows android pubspec.yaml pubspec.lock`) atau simpan dokumen serah terima di
+`docs\` lalu `git add docs`.
 
 ## 3. Yang SUDAH dikerjakan (patch v0.6 → v0.12)
 
@@ -219,7 +213,6 @@ Tag (judul/artis/album/cover/lirik) hanya dibaca untuk lagu yang sedang diputar 
 
 ### A. Pertanyaan yang belum dijawab pengguna (tanyakan lagi di awal)
 1. **Lag video**: terjadi saat **menggulir daftar video** atau saat **memutar video**? Apakah terasa patah (frame drop) atau hanya CPU yang tinggi?
-2. Status commit/push v0.6–v0.12 (lihat bagian 2).
 
 ### B. Verifikasi uji (pengguna belum melaporkan)
 - **Playlist (v0.5)**: tambah lagu, duplikat → "Sudah ada di …", putar semua & next mengikuti urutan, silang/ganti nama/hapus (dialog), playlist bertahan setelah restart.
